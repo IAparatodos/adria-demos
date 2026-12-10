@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlastIA · Del contacto a la primera visita · Código AdrIA</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="BlastIA · Del contacto a la primera visita · Código AdrIA">
+<meta property="og:description" content="El método para que una clínica de fertilidad siga cada contacto hasta la primera visita.">
+<meta property="og:image" content="https://iaparatodos.github.io/adria-demos/og-blastia-propuesta-678bbf.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://iaparatodos.github.io/adria-demos/blastia-propuesta-678bbf.html">
+<meta property="og:site_name" content="Código AdrIA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BlastIA · Del contacto a la primera visita · Código AdrIA">
+<meta name="twitter:description" content="El método para que una clínica de fertilidad siga cada contacto hasta la primera visita.">
+<meta name="twitter:image" content="https://iaparatodos.github.io/adria-demos/og-blastia-propuesta-678bbf.jpg">
+<meta name="theme-color" content="#102e35">
+<link rel="icon" href="https://iaparatodos.github.io/adria-demos/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="https://iaparatodos.github.io/adria-demos/favicon-codigo-adria.png">
+<link rel="apple-touch-icon" href="https://iaparatodos.github.io/adria-demos/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --turquesa:#4dd2d0; --turquesa-osc:#0e9c99; --petroleo:#3f6f7b; --profundo:#102e35;
+    --tinta:#14262b; --tinta-suave:#4a5d63; --linea:#dfe8e9; --papel:#f4f8f8; --blanco:#fff;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--tinta);
+    background:var(--blanco);line-height:1.6;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{letter-spacing:-.035em;line-height:1.12;margin:0}
+  p{margin:0}
+  .kicker{font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--turquesa-osc);margin-bottom:14px}
+
+  /* cabecera */
+  .top{background:var(--profundo)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:20px;padding-bottom:20px}
+  .top img{height:34px;display:block}
+  .top span{font-size:.78rem;color:#a9bdc2;letter-spacing:.04em}
+
+  /* hero */
+  .hero{background:var(--profundo);color:#fff;padding:56px 0 84px}
+  .hero .kicker{color:var(--turquesa)}
+  .hero h1{font-size:clamp(2.1rem,5.4vw,3.5rem);font-weight:600;max-width:17ch}
+  .hero h1 em{font-style:normal;color:var(--turquesa)}
+  .hero p.lead{margin-top:22px;font-size:1.12rem;font-weight:300;color:#c9d8db;max-width:38rem}
+  .hero-foot{display:flex;flex-wrap:wrap;gap:14px 34px;margin-top:38px;padding-top:26px;border-top:1px solid rgba(255,255,255,.12)}
+  .hero-foot div{font-size:.9rem;color:#a9bdc2}
+  .hero-foot b{display:block;font-size:1.45rem;font-weight:600;color:#fff;letter-spacing:-.03em}
+
+  section{padding:76px 0}
+  section.alt{background:var(--papel)}
+  h2{font-size:clamp(1.6rem,3.6vw,2.2rem);font-weight:600;max-width:24ch}
+  .intro{margin-top:16px;color:var(--tinta-suave);max-width:40rem;font-size:1.02rem}
+
+  /* problema */
+  .dolores{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:38px}
+  .dolor{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:26px 24px}
+  .dolor p.d{font-weight:500;font-size:1.02rem;line-height:1.45}
+  .dolor p.s{margin-top:16px;padding-top:16px;border-top:1px solid var(--linea);font-size:.93rem;color:var(--tinta-suave)}
+  .dolor p.s b{color:var(--turquesa-osc);font-weight:600}
+
+  /* método */
+  .pasos{margin-top:40px;display:grid;gap:0}
+  .paso{display:grid;grid-template-columns:64px 1fr;gap:22px;padding:26px 0;border-top:1px solid var(--linea)}
+  .paso:last-child{border-bottom:1px solid var(--linea)}
+  .num{width:52px;height:52px;border-radius:50%;background:var(--profundo);color:var(--turquesa);
+    display:grid;place-items:center;font-weight:600;font-size:1.15rem}
+  .paso h3{font-size:1.2rem;font-weight:600}
+  .paso p{margin-top:8px;color:var(--tinta-suave);max-width:40rem}
+  .nota{margin-top:28px;padding:20px 24px;border-left:3px solid var(--turquesa);background:#fff;border-radius:0 12px 12px 0;color:var(--tinta-suave);font-size:.96rem;max-width:44rem}
+
+  /* plazos */
+  .plazos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:38px}
+  .plazo{border-radius:18px;padding:30px 28px;background:var(--profundo);color:#fff}
+  .plazo.claro{background:#fff;border:1px solid var(--linea);color:var(--tinta)}
+  .plazo .dia{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--turquesa)}
+  .plazo.claro .dia{color:var(--turquesa-osc)}
+  .plazo h3{margin-top:10px;font-size:1.3rem;font-weight:600}
+  .plazo ul{margin:16px 0 0;padding:0;list-style:none}
+  .plazo li{padding:9px 0 9px 26px;position:relative;font-size:.96rem;font-weight:300;color:#d3e0e3}
+  .plazo.claro li{color:var(--tinta-suave);font-weight:400}
+  .plazo li::before{content:"";position:absolute;left:0;top:17px;width:12px;height:2px;background:var(--turquesa)}
+
+  .cuenta{margin-top:22px;border-radius:18px;padding:28px;background:#e6f8f8;display:flex;flex-wrap:wrap;gap:20px 34px;align-items:center}
+  .cuenta b{font-size:2.3rem;font-weight:600;letter-spacing:-.04em;color:var(--profundo);line-height:1}
+  .cuenta p{flex:1;min-width:240px;color:var(--tinta)}
+
+  /* extras */
+  .extras{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:38px}
+  .extra{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:28px 26px}
+  .extra .et{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .extra h3{font-size:1.25rem;font-weight:600}
+  .extra .val{font-size:.82rem;color:var(--tinta-suave);white-space:nowrap}
+  .extra .val s{color:#8b9ca1}
+  .extra p{margin-top:12px;color:var(--tinta-suave);font-size:.96rem}
+  .extra p.h{color:var(--tinta);font-style:italic}
+
+  /* garantía */
+  .gar{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:34px;margin-top:38px}
+  .gar h3{font-size:1.05rem;font-weight:600;margin-bottom:10px}
+  .gar p{color:var(--tinta-suave)}
+  .gar .g1 p{font-size:1.12rem;color:var(--tinta);font-weight:500;line-height:1.5}
+
+  /* precio */
+  .precio{background:var(--profundo);color:#fff}
+  .precio h2{color:#fff}
+  .precio .intro{color:#b9cace}
+  .precio .kicker{color:var(--turquesa)}
+  .tarifas{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;margin-top:38px}
+  .tarifa{border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:30px 28px}
+  .tarifa.fund{background:var(--turquesa);color:#0b2026;border-color:var(--turquesa)}
+  .tarifa .tag{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;opacity:.8}
+  .tarifa .cifra{margin-top:12px;font-size:2.5rem;font-weight:600;letter-spacing:-.04em;line-height:1}
+  .tarifa .cifra small{font-size:.95rem;font-weight:500;letter-spacing:0}
+  .tarifa p{margin-top:14px;font-size:.94rem;font-weight:300;color:#c9d8db}
+  .tarifa.fund p{color:#12353c;font-weight:400}
+  .aparte{margin-top:22px;font-size:.9rem;color:#a9bdc2;max-width:46rem}
+
+  /* quién */
+  .quien{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:26px;margin-top:38px}
+  .quien b{display:block;font-size:2rem;font-weight:600;letter-spacing:-.04em;color:var(--profundo)}
+  .quien span{color:var(--tinta-suave);font-size:.95rem}
+  .nombre{margin-top:34px;color:var(--tinta-suave);max-width:42rem}
+
+  /* cierre */
+  .cierre{background:var(--profundo);color:#fff;padding:76px 0}
+  .cierre .kicker{color:var(--turquesa)}
+  .cierre h2{color:#fff;max-width:20ch}
+  .cierre p{margin-top:16px;color:#b9cace;font-weight:300;max-width:38rem}
+  .btn{display:inline-block;margin-top:28px;border-radius:9999px;padding:16px 32px;font-weight:600;font-size:.96rem;
+    background:var(--turquesa);color:#0b2026;text-decoration:none;transition:background .2s}
+  .btn:hover{background:#6fe0de}
+
+  @media (max-width:640px){
+    section{padding:56px 0}
+    .paso{grid-template-columns:52px 1fr;gap:16px}
+    .top span{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="https://www.codigoadria.com"><img src="https://iaparatodos.github.io/adria-demos/logo-codigo-adria-png.png" alt="Código AdrIA"></a>
+    <span>Resumen de la propuesta · diciembre de 2026</span>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="kicker">BlastIA · para clínicas de fertilidad</p>
+    <h1>Del contacto a la <em>primera visita</em></h1>
+    <p class="lead">Ayudo a clínicas de fertilidad privadas que ya reciben contactos por WhatsApp y por la web a seguir cada contacto hasta la primera visita.</p>
+    <div class="hero-foot">
+      <div><b>30 días</b>ningún contacto sin registrar</div>
+      <div><b>60 días</b>cifras de cada mes en el correo de quien dirige</div>
+      <div><b>3 clínicas</b>a la vez, no más</div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">El problema</p>
+    <h2>Los contactos entran. Lo que no se sabe es qué pasa después</h2>
+    <p class="intro">No hace falta conseguir más contactos. Hace falta no perder los que ya escriben a la clínica.</p>
+    <div class="dolores">
+      <div class="dolor">
+        <p class="d">«Los contactos se quedan en el WhatsApp o en el correo, y nadie sabe qué pasó con ellos.»</p>
+        <p class="s"><b>Con BlastIA:</b> cada contacto en un solo sitio, desde que entra hasta que es paciente.</p>
+      </div>
+      <div class="dolor">
+        <p class="d">«No sabemos de dónde viene la gente ni cuántos contactos acaban en primera visita.»</p>
+        <p class="s"><b>Con BlastIA:</b> cada mes, de dónde viene cada contacto y cuántos llegan a primera visita.</p>
+      </div>
+      <div class="dolor">
+        <p class="d">«A quien deja sus datos y no pide cita, nadie le hace seguimiento.»</p>
+        <p class="s"><b>Con BlastIA:</b> cada contacto sin cita tiene su seguimiento hasta que venga o diga que no.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <p class="kicker">El método</p>
+    <h2>Cuatro pasos que cambian cómo trabaja la clínica</h2>
+    <p class="intro">BlastIA no es un programa más. Es una forma de trabajar que se queda en la clínica aunque mañana cambie de herramientas.</p>
+    <div class="pasos">
+      <div class="paso"><div class="num">1</div><div>
+        <h3>El recorrido</h3>
+        <p>Escribo con la clínica el camino de la paciente, del primer contacto a la primera visita, y mido de dónde parte.</p></div></div>
+      <div class="paso"><div class="num">2</div><div>
+        <h3>Una sola puerta</h3>
+        <p>Todo contacto, entre por WhatsApp o por la web, acaba en el mismo sitio, con su origen y en qué punto está. Las llamadas de teléfono las apunta recepción a mano ahí mismo, para que cuenten igual.</p></div></div>
+      <div class="paso"><div class="num">3</div><div>
+        <h3>La lista de la mañana</h3>
+        <p>Recepción recibe cada día, en su correo, la lista de a quién tiene que llamar. No hay que acordarse de entrar en ningún sitio.</p></div></div>
+      <div class="paso"><div class="num">4</div><div>
+        <h3>La revisión del mes</h3>
+        <p>Quien dirige recibe sus cifras y decide con ellas. Si quiere más detalle, se lo pregunta a Copilot.</p></div></div>
+    </div>
+    <p class="nota">Funciona con lo que la clínica ya tiene: el número de WhatsApp de siempre, VRepro y Microsoft 365 con Copilot. Recepción no aprende ningún programa nuevo: solo abre su correo.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">Qué recibe la clínica</p>
+    <h2>Qué hay a los 30 y a los 60 días</h2>
+    <div class="plazos">
+      <div class="plazo">
+        <p class="dia">A los 30 días</p>
+        <h3>Ningún contacto sin registrar</h3>
+        <ul>
+          <li>Cada contacto de WhatsApp y de la web, en un único sitio</li>
+          <li>Con su origen y en qué punto está</li>
+          <li>La lista diaria de a quién llamar, en el correo de recepción</li>
+        </ul>
+      </div>
+      <div class="plazo claro">
+        <p class="dia">A los 60 días</p>
+        <h3>Las cifras de cada mes</h3>
+        <ul>
+          <li>Cuántos contactos han entrado</li>
+          <li>De dónde vienen</li>
+          <li>Cuántos han llegado a primera visita</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cuenta">
+      <b>1.400 €</b>
+      <p>es lo que vale de media una primera visita en una clínica de fertilidad. Bastan dos más para cubrir la puesta en marcha.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <p class="kicker">Incluido en la puesta en marcha</p>
+    <h2>Dos extras que entran sin coste</h2>
+    <div class="extras">
+      <div class="extra">
+        <div class="et"><h3>AdrIA</h3><span class="val">valorado en 490 € + IVA</span></div>
+        <p class="h">Una mujer llega a la lista de precios un martes a medianoche, le surge una duda y lo único que puede hacer es rellenar un formulario y esperar al día siguiente.</p>
+        <p>AdrIA le contesta en el momento, con lo que dice la web de la clínica y sin entrar en nada médico: ni diagnostica ni da porcentajes. Y la deja registrada como un contacto más.</p>
+      </div>
+      <div class="extra">
+        <div class="et"><h3>Análisis de tono</h3><span class="val">valorado en 400 € + IVA</span></div>
+        <p class="h">Lo monté para mi propia tienda: no tenía forma de saber quién se iba contento y quién molesto.</p>
+        <p>Cada mañana, un informe con el tono de los WhatsApp de la clínica. Se ve qué pacientes están molestas para llamarlas a tiempo, y qué preguntas se repiten para preparar guiones, plantillas y mejoras de la web.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">Garantía</p>
+    <h2>Si falla un solo contacto, sigo trabajando sin coste</h2>
+    <div class="gar">
+      <div class="g1">
+        <p>Si a los 30 días de la puesta en marcha aparece algún contacto de WhatsApp o de la web que no haya quedado registrado, o al que no le haya saltado su aviso de seguimiento, sigo trabajando sin coste hasta que se cumpla.</p>
+      </div>
+      <div>
+        <h3>Lo que necesito de la clínica</h3>
+        <p>Los accesos y la información en la primera semana (número de WhatsApp, Microsoft 365 con Copilot y la API de VRepro o el programa de seguimiento contratado), la web al día, porque es lo que sabe AdrIA, y no cambiar de número de WhatsApp ni de programa durante esos 30 días.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="precio">
+  <div class="wrap">
+    <p class="kicker">Inversión</p>
+    <h2>Una puesta en marcha y una cuota mensual</h2>
+    <p class="intro">Cada puesta en marcha la hago yo en persona y solo llevo tres clínicas a la vez. Las tres primeras tienen precio de fundador.</p>
+    <div class="tarifas">
+      <div class="tarifa fund">
+        <p class="tag">Fundador · tres primeras clínicas</p>
+        <p class="cifra">2.500 € <small>+ IVA</small></p>
+        <p>Al firmar. O en tres pagos de 1.000 € + IVA: al firmar, a 30 y a 60 días.</p>
+      </div>
+      <div class="tarifa">
+        <p class="tag">Desde la cuarta clínica</p>
+        <p class="cifra">3.000 € <small>+ IVA</small></p>
+        <p>Al firmar. O en tres pagos de 1.200 € + IVA: al firmar, a 30 y a 60 días.</p>
+      </div>
+      <div class="tarifa">
+        <p class="tag">Después, cada mes</p>
+        <p class="cifra">199 € <small>+ IVA</small></p>
+        <p>Desde la puesta en marcha: el seguimiento vigilado y las cifras de cada mes.</p>
+      </div>
+    </div>
+    <p class="aparte">Aparte, a coste y a nombre de la clínica: la cuota de la API de VRepro y, si hace falta, el programa de seguimiento de contactos.</p>
+    <p class="aparte">Para empezar por algo pequeño: el formulario «Prepara tu primera visita», con la marca de la clínica y en varios idiomas, por 490 € + IVA, que se descuentan de la puesta en marcha si la clínica sigue con el método.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">Quién lo monta</p>
+    <h2>Lo hago con mis propios contactos desde hace seis años</h2>
+    <div class="quien">
+      <div><b>6 años</b><span>siguiendo así los contactos de mi tienda, y ahora los de mi segunda empresa</span></div>
+      <div><b>+200 al mes</b><span>contactos nuevos, cada uno con su origen y su etapa</span></div>
+      <div><b>casi 1.000</b><span>profesionales de la fertilidad en el grupo que codirijo</span></div>
+    </div>
+    <p class="nombre">Ese mismo seguimiento lo estoy montando dentro de una clínica de fertilidad que ya me paga por ello y ha pedido seguir. El nombre viene de blastocisto, el embrión que ya está listo para implantarse: BlastIA hace lo mismo con los contactos de la clínica, que lleguen a la fase en la que ya son una primera visita.</p>
+  </div>
+</section>
+
+<div class="cierre">
+  <div class="wrap">
+    <p class="kicker">Siguiente paso</p>
+    <h2>Tres plazas de fundador</h2>
+    <p>El precio de 2.500 € + IVA se puede reservar hasta que arranque la primera tanda de tres clínicas. Cuando esa tanda esté en marcha, abro la siguiente a 3.000 € + IVA.</p>
+    <a class="btn" href="https://www.codigoadria.com/contacto/">Hablar con Ricardo</a>
+  </div>
+</div>
+
+<style>
+  .ca-foot{background:#07181d;color:#fff;font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:-.01em}
+  .ca-foot *{box-sizing:border-box}
+  .ca-foot a{text-decoration:none}
+  .ca-foot .ca-wrap{max-width:960px;margin:0 auto;padding:0 24px}
+  .ca-cta{display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between;padding:64px 0 52px}
+  .ca-cta-copy{max-width:34rem}
+  .ca-kicker{margin:0 0 14px;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#4dd2d0}
+  .ca-cta h2{margin:0;font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:600;letter-spacing:-.035em;line-height:1.12;color:#fff;max-width:none}
+  .ca-cta-sub{margin:14px 0 0;font-size:.98rem;font-weight:300;line-height:1.6;color:#a9bdc2}
+  .ca-btn{display:inline-block;border-radius:9999px;padding:15px 30px;font-size:.94rem;font-weight:600;background:#4dd2d0;color:#0b2026;white-space:nowrap;transition:background .2s,transform .12s;flex:none}
+  .ca-btn:hover{background:#6fe0de}
+  .ca-btn:active{transform:scale(.98)}
+  .ca-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:36px;padding:44px 0;border-top:1px solid rgba(255,255,255,.09)}
+  .ca-col h3{margin:0 0 16px;font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#7c9299}
+  .ca-col ul{margin:0;padding:0;list-style:none}
+  .ca-col li{margin-bottom:11px}
+  .ca-col li:last-child{margin-bottom:0}
+  .ca-col a{display:inline-flex;align-items:center;gap:9px;font-size:.94rem;color:#dfe9eb;transition:color .18s}
+  .ca-col a:hover{color:#4dd2d0}
+  .ca-col svg{width:16px;height:16px;fill:currentColor;flex:none;opacity:.8}
+  .ca-legal{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;padding:26px 0 40px;border-top:1px solid rgba(255,255,255,.09)}
+  .ca-legal-brand{display:inline-flex;align-items:center;gap:11px;transition:opacity .2s}
+  .ca-legal-brand:hover{opacity:.8}
+  .ca-legal-brand img{height:32px;width:auto;display:block}
+  .ca-legal p{margin:0;font-size:.8rem;color:#6f858c}
+  @media (max-width:640px){.ca-cta{padding:52px 0 40px}.ca-btn{width:100%;text-align:center}}
+</style>
+
+<footer class="ca-foot">
+  <div class="ca-wrap">
+    <div class="ca-cta">
+      <div class="ca-cta-copy">
+        <p class="ca-kicker">Código AdrIA</p>
+        <h2>La IA aplicada al trabajo real, sin humo</h2>
+        <p class="ca-cta-sub">En la comunidad compartimos lo que montamos en negocios de verdad: lo que funciona y lo que no, sin postureo.</p>
+      </div>
+      <a class="ca-btn" href="https://www.codigoadria.com/telegram-comunidad/">Entrar gratis en la comunidad</a>
+    </div>
+    <div class="ca-cols">
+      <div class="ca-col">
+        <h3>Empieza aquí</h3>
+        <ul>
+          <li><a href="https://www.codigoadria.com/telegram-comunidad/">Comunidad en Telegram</a></li>
+          <li><a href="https://www.codigoadria.com/curso-automatizaciones/">Curso de automatización con IA</a></li>
+          <li><a href="https://www.codigoadria.com/academia/">Academia · membresía</a></li>
+        </ul>
+      </div>
+      <div class="ca-col">
+        <h3>Sígueme</h3>
+        <ul>
+          <li><a href="https://www.youtube.com/@codigoadria?sub_confirmation=1">YouTube</a></li>
+          <li><a href="https://www.linkedin.com/in/ricardohoyosperez/">LinkedIn</a></li>
+          <li><a href="https://www.instagram.com/ricardohoyos1/">Instagram</a></li>
+        </ul>
+      </div>
+      <div class="ca-col">
+        <h3>La casa</h3>
+        <ul>
+          <li><a href="https://www.codigoadria.com">codigoadria.com</a></li>
+          <li><a href="https://www.codigoadria.com/blog/">El blog</a></li>
+          <li><a href="https://www.codigoadria.com/contacto/">Hablar con Ricardo</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ca-legal">
+      <a class="ca-legal-brand" href="https://www.codigoadria.com"><img src="https://iaparatodos.github.io/adria-demos/logo-codigo-adria-png.png" alt="Código AdrIA"></a>
+      <p>© Código AdrIA · Ricardo Hoyos · Hecho en Valencia</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
