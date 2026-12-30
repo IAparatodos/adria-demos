@@ -74,17 +74,17 @@ footer{padding:34px 0;font-size:.88rem;color:var(--suave)}footer .w{display:flex
 <div class="f" id="descarga">
 <p class="aviso" id="aviso" hidden>Vista previa: el formulario todavía no guarda datos.</p>
 <form id="form" novalidate>
-<h2>Descarga el estudio</h2><p>Se abre al momento, en esta misma página.</p>
+<h2>Descarga el estudio</h2><p>Se abre al momento, en esta misma página. Al descargarlo te suscribes a nuestro boletín semanal, y puedes darte de baja cuando quieras.</p>
 <label for="nombre">Nombre<input id="nombre" name="nombre" autocomplete="name" required></label>
 <label for="email">Correo profesional<input id="email" name="email" type="email" autocomplete="email" required></label>
 <label for="centro">Clínica o centro<input id="centro" name="centro" autocomplete="organization" required></label>
 <label for="cargo">Tu función<select id="cargo" name="cargo" required><option value="">Elige una</option><option>Dirección médica</option><option>Gerencia</option><option>Ginecología</option><option>Embriología o laboratorio</option><option>Enfermería</option><option>Atención al paciente</option><option>Marketing</option><option>Otra</option></select></label>
 <div class="trampa" aria-hidden="true"><label>No rellenar<input id="web" name="web" tabindex="-1" autocomplete="off"></label></div>
 <label class="ck" for="privacidad"><input type="checkbox" id="privacidad" required><span>He leído la <a href="https://www.codigoadria.com/politica-de-privacidad/" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
-<label class="ck" for="novedades"><input type="checkbox" id="novedades"><span>Quiero recibir por correo novedades de BlastIA y el resumen semanal de Código AdrIA (opcional).</span></label>
-<button class="btn" type="submit" id="enviar">Descargar el PDF</button>
+<label class="ck" for="novedades"><input type="checkbox" id="novedades" required><span>Acepto recibir por correo el boletín semanal de Código AdrIA y las novedades de BlastIA. Va incluido con la descarga.</span></label>
+<button class="btn" type="submit" id="enviar">Suscribirme y descargar el PDF</button>
 <p class="err" id="err" role="alert"></p>
-<p class="legal">Responsable: Ricardo Hoyos Pérez (Código AdrIA). Usamos tus datos para darte el estudio, saber a qué centros llega y, solo si marcas la casilla, enviarte novedades. Los datos se guardan en Google Drive y, si marcas la casilla de novedades, también en GoHighLevel, la herramienta con la que enviamos los correos. Puedes pedir acceso, corrección o borrado en soporte@codigoadria.com. No escribas datos de pacientes.</p>
+<p class="legal">Responsable: Ricardo Hoyos Pérez (Código AdrIA). Usamos tus datos para darte el estudio, saber a qué centros llega y enviarte el boletín semanal de Código AdrIA y las novedades de BlastIA. Los datos se guardan en Google Drive y en GoHighLevel, la herramienta con la que enviamos los correos. Puedes darte de baja desde el enlace que llevan todos los correos. Puedes pedir acceso, corrección o borrado en soporte@codigoadria.com. No escribas datos de pacientes.</p>
 </form>
 <div id="ok" hidden tabindex="-1">
 <h2>Aquí lo tienes</h2><p style="margin:10px 0 0;color:var(--suave)">Guárdalo o compártelo con tu equipo.</p>
@@ -120,7 +120,7 @@ if (!WEBHOOK) $("aviso").hidden = false;
 const enviar = async datos => { if (!WEBHOOK) return; const r = await fetch(WEBHOOK, {method:"POST", headers:{"Content-Type":"text/plain;charset=UTF-8"}, body:JSON.stringify(datos)}); if (!r.ok || !(await r.json()).ok) throw new Error("no guardado"); };
 $("form").addEventListener("submit", async e => {
   e.preventDefault(); $("err").textContent = "";
-  const falta = [["nombre","Escribe tu nombre."],["email","Revisa el correo."],["centro","Escribe tu clínica o centro."],["cargo","Elige tu función."],["privacidad","Marca que has leído la política de privacidad."]].find(([i]) => !$(i).checkValidity() || (i !== "privacidad" && !$(i).value.trim()));
+  const falta = [["nombre","Escribe tu nombre."],["email","Revisa el correo."],["centro","Escribe tu clínica o centro."],["cargo","Elige tu función."],["privacidad","Marca que has leído la política de privacidad."],["novedades","Marca que aceptas recibir el boletín para descargar el estudio."]].find(([i]) => !$(i).checkValidity() || (i !== "privacidad" && i !== "novedades" && !$(i).value.trim()));
   if (falta) { $("err").textContent = falta[1]; $(falta[0]).focus(); return; }
   $("enviar").disabled = true;
   try {
